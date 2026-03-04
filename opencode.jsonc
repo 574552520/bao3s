@@ -5,7 +5,7 @@
         "type": "local",
         "command": ["uvx", "minimax-coding-plan-mcp", "-y"],
         "environment": {
-            "MINIMAX_API_KEY": "sk-api-w3JdfDQmKcjPORkKdnF1WztxSaiLhFVlBlwEt-R75gyNct5pFExc4WAdF8434z-D2vksuS32Vvcrmf1elWePRLlH9XDDseEAp6jZcskgfzLCZW1z2tE8bsI",
+            "MINIMAX_API_KEY": "",
             "MINIMAX_API_HOST": "https://api.minimaxi.com"
         },
         "enabled": true
