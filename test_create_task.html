@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试任务创建</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            background: #2a2a2a;
+            color: #fff;
+            border-radius: 4px;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+        .log-area {
+            background: #000;
+            border: 1px solid #444;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-item {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+        .log-info { color: #4ade80; }
+        .log-error { color: #f87171; }
+        .log-warn { color: #fbbf24; }
+        .log-debug { color: #60a5fa; }
+    </style>
+</head>
+<body>
+    <h1>测试任务创建</h1>
+    
+    <div class="form-group">
+        <label>模板ID:</label>
+        <input type="text" id="templateId" placeholder="输入模板ID">
+    </div>
+    
+    <div class="form-group">
+        <label>产品图片:</label>
+        <input type="file" id="productImage" accept="image/*">
+    </div>
+    
+    <div class="form-group">
+        <label>用户输入 (JSON格式，可选):</label>
+        <textarea id="userInputs" rows="4" placeholder='{"prompt": "自然", "aspect_ratio": "9:16"}'></textarea>
+    </div>
+    
+    <button id="submitBtn" onclick="createTask()">创建任务</button>
+    
+    <div class="log-area" id="logArea"></div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logArea = document.getElementById('logArea');
+            const logItem = document.createElement('div');
+            logItem.className = `log-item log-${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            logItem.textContent = `[${timestamp}] ${message}`;
+            logArea.appendChild(logItem);
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(`[${type.toUpperCase()}]`, message);
+        }
+
+        async function createTask() {
+            const templateId = document.getElementById('templateId').value;
+            const productImageInput = document.getElementById('productImage');
+            const userInputsText = document.getElementById('userInputs').value;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // 清空日志
+            document.getElementById('logArea').innerHTML = '';
+            
+            // 验证输入
+            if (!templateId) {
+                log('❌ 请输入模板ID', 'error');
+                return;
+            }
+            
+            if (!productImageInput.files || !productImageInput.files[0]) {
+                log('❌ 请选择产品图片', 'error');
+                return;
+            }
+            
+            const productImage = productImageInput.files[0];
+            log(`✓ 选择的图片: ${productImage.name} (${productImage.size} bytes, ${productImage.type})`, 'info');
+            
+            // 准备 FormData
+            const formData = new FormData();
+            formData.append('template_id', templateId);
+            formData.append('product_image', productImage);
+            
+            if (userInputsText.trim()) {
+                try {
+                    const userInputsObj = JSON.parse(userInputsText);
+                    formData.append('user_inputs', JSON.stringify(userInputsObj));
+                    log(`✓ 用户输入已添加: ${JSON.stringify(userInputsObj)}`, 'info');
+                } catch (e) {
+                    log(`❌ 用户输入 JSON 格式错误: ${e.message}`, 'error');
+                    return;
+                }
+            }
+            
+            submitBtn.disabled = true;
+            log('⏳ 正在发送请求到 /api/tasks ...', 'info');
+            
+            try {
+                const response = await fetch('/api/tasks', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                log(`✓ 响应状态: ${response.status} ${response.statusText}`, response.ok ? 'info' : 'error');
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log(`✅ 任务创建成功!`, 'info');
+                    log(`任务ID: ${data.id}`, 'info');
+                    log(`状态: ${data.status}`, 'info');
+                    log(`进度: ${data.progress}%`, 'info');
+                    log(`当前步骤: ${data.current_step}`, 'info');
+                    log(`完整响应: ${JSON.stringify(data, null, 2)}`, 'debug');
+                } else {
+                    log(`❌ 任务创建失败`, 'error');
+                    log(`错误详情: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ 请求失败: ${error.message}`, 'error');
+                console.error(error);
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+        
+        log('📝 测试页面已加载，填写信息后点击"创建任务"按钮', 'info');
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+# 1.12 灵客API文档
+
+## Docs
+- [引言](https://lingke112.apifox.cn/doc-8014645.md): 
+- [在线调试说明](https://lingke112.apifox.cn/doc-8014646.md): 
+- [发出请求](https://lingke112.apifox.cn/doc-8014647.md): 
+- 中转站基本介绍 [API 快速开始指南](https://lingke112.apifox.cn/doc-8014648.md): 
+- 中转站基本介绍 [联系客服](https://lingke112.apifox.cn/doc-8014649.md): 
+- 中转站基本介绍 [分组详细表格](https://lingke112.apifox.cn/doc-8014650.md): 
+- 中转站基本介绍 [分组的特殊性及价格差异](https://lingke112.apifox.cn/doc-8014651.md): 
+- 中转站基本介绍 [如何新建指定分组的令牌](https://lingke112.apifox.cn/doc-8014652.md): 
+- 中转站基本介绍 [代理接口调用地址](https://lingke112.apifox.cn/doc-8014653.md): 
+- 中转站基本介绍 [API Key 额度查询服务](https://lingke112.apifox.cn/doc-8014654.md): 
+- 中转站基本介绍 [免费AI聊天项目导航](https://lingke112.apifox.cn/doc-8014655.md): 
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [聊天完成对象](https://lingke112.apifox.cn/doc-8014656.md): 
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [聊天完成块对象](https://lingke112.apifox.cn/doc-8014657.md): 
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT自动补全（Completions） [完成对象](https://lingke112.apifox.cn/doc-8014658.md): 
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT嵌入（Embeddings） [嵌入对象](https://lingke112.apifox.cn/doc-8014659.md): 
+- 聊天(Chat) > Anthropic Claude 接口 [聊天完成对象](https://lingke112.apifox.cn/doc-8014660.md): 
+- 聊天(Chat) > Anthropic Claude 接口 [聊天完成块对象](https://lingke112.apifox.cn/doc-8014661.md): 
+- 聊天(Responses) [Responses API与Chat API对比](https://lingke112.apifox.cn/doc-8014662.md): 
+- 绘画模型 [README](https://lingke112.apifox.cn/doc-8014663.md): 
+- 绘画模型 [图像对象](https://lingke112.apifox.cn/doc-8014664.md): 
+- 绘画模型 > FLUX 系列 > Replicate 官方格式 [Flux 分辨率](https://lingke112.apifox.cn/doc-8014665.md): 
+- 绘画模型 > FLUX 系列 > Replicate 官方格式 [接入教程 ](https://lingke112.apifox.cn/doc-8014666.md): 
+- 绘画模型 > Fal.ai平台 [状态码](https://lingke112.apifox.cn/doc-8014667.md): 
+- 视频模型 > veo 视频生成 > 视频统一格式 [状态码](https://lingke112.apifox.cn/doc-8014668.md): 
+- 视频模型 > luma 视频生成 > 官方API格式 [状态码](https://lingke112.apifox.cn/doc-8014669.md): 
+- 视频模型 > Runway 视频生成 [状态码](https://lingke112.apifox.cn/doc-8014670.md): 
+- 视频模型 > 即梦 视频生成 [状态码](https://lingke112.apifox.cn/doc-8014671.md): 
+- 视频模型 > 即梦 视频生成 > 视频统一格式 [状态码](https://lingke112.apifox.cn/doc-8014672.md): 
+- 视频模型 > 即梦 视频生成 > 官方格式 [添加中](https://lingke112.apifox.cn/doc-8014673.md): 
+- 视频模型 > 海螺 视频生成 [状态码](https://lingke112.apifox.cn/doc-8014674.md): 
+- 视频模型 > grok 视频生成 > 视频统一格式 [状态码](https://lingke112.apifox.cn/doc-8014675.md): 
+- GPTs 相关 [简介](https://lingke112.apifox.cn/doc-8014676.md): 
+- 文生音乐 Suno [说明](https://lingke112.apifox.cn/doc-8014677.md): 
+- 文生音乐 Suno [参数](https://lingke112.apifox.cn/doc-8014678.md): 
+- Python配置方式 [python 使用 语音转文本](https://lingke112.apifox.cn/doc-8014679.md): 
+- Python配置方式 [python 使用文本转语音](https://lingke112.apifox.cn/doc-8014680.md): 
+- Python配置方式 [python 使用Embeddings 向量化](https://lingke112.apifox.cn/doc-8014681.md): 
+- Python配置方式 [python 调用DALL·E](https://lingke112.apifox.cn/doc-8014682.md): 
+- Python配置方式 [python简单调用 openai function-calling demo](https://lingke112.apifox.cn/doc-8014683.md): 
+- Python配置方式 [python 简单langchain 调用openai demo](https://lingke112.apifox.cn/doc-8014684.md): 
+- Python配置方式 [python llama_index 配置](https://lingke112.apifox.cn/doc-8014685.md): 
+- Python配置方式 [Python基础对话](https://lingke112.apifox.cn/doc-8014686.md): 
+- Python配置方式 [Python使用gpt-4o识别图片-本地图片](https://lingke112.apifox.cn/doc-8014687.md): 
+- Python配置方式 [Python使用gpt-4o识别图片](https://lingke112.apifox.cn/doc-8014688.md): 
+- Python配置方式 [Python使用Claude识别图片](https://lingke112.apifox.cn/doc-8014689.md): 
+- Python配置方式 [python 库流式输出](https://lingke112.apifox.cn/doc-8014690.md): 
+- Python配置方式 [gpt realtime模型调用](https://lingke112.apifox.cn/doc-8014691.md): 
+- Python配置方式 [python request 请求 流式输出demo](https://lingke112.apifox.cn/doc-8014692.md): 
+- Python配置方式 [python 使用gpt-image-1 创建编辑图片](https://lingke112.apifox.cn/doc-8014693.md): 
+- Python配置方式 [python openai官方库（使用AutoGPT，langchain等）](https://lingke112.apifox.cn/doc-8014694.md): 
+- Python配置方式 [python 连续对话](https://lingke112.apifox.cn/doc-8014695.md): 
+- 可灵 Kling 平台 [Callback协议](https://lingke112.apifox.cn/doc-8014696.md): 
+- Replicate 聚合平台 [接入教程  ](https://lingke112.apifox.cn/doc-8014697.md): 
+- Replicate 聚合平台 [Flux 分辨率 ](https://lingke112.apifox.cn/doc-8014698.md): 
+- Fal-ai 聚合平台 [接入教程](https://lingke112.apifox.cn/doc-8014699.md): 
+- php配置方式 [php使用图片编辑demo](https://lingke112.apifox.cn/doc-8014700.md): 
+- nodejs 配置方式  [nodejs 基础对话](https://lingke112.apifox.cn/doc-8014701.md): 
+- 各种插件/软件使用教程 [Codex 配置教程](https://lingke112.apifox.cn/doc-8014702.md): 
+- 各种插件/软件使用教程 [N8N 工作流使用中转API 教程](https://lingke112.apifox.cn/doc-8014703.md): 
+- 各种插件/软件使用教程 [Gemini CLI 中转站配置使用教程](https://lingke112.apifox.cn/doc-8014704.md): 
+- 各种插件/软件使用教程 [Claude Code 安装使用教程](https://lingke112.apifox.cn/doc-8014705.md): 
+- 各种插件/软件使用教程 [CherryStudio调用cluade MCP](https://lingke112.apifox.cn/doc-8014706.md): 
+- 各种插件/软件使用教程 [Cherry Studio配置教程](https://lingke112.apifox.cn/doc-8014707.md): 
+- 各种插件/软件使用教程 [Cherry Studio配置 banana pro 4K和分辨率教程](https://lingke112.apifox.cn/doc-8014708.md): 
+- 各种插件/软件使用教程 [CherryStudio配置o4推理级别](https://lingke112.apifox.cn/doc-8014709.md): 
+- 各种插件/软件使用教程 [扣子工作流简单配置从输入到获取url](https://lingke112.apifox.cn/doc-8014710.md): 
+- 各种插件/软件使用教程 [dify添加模型](https://lingke112.apifox.cn/doc-8014711.md): 
+- 各种插件/软件使用教程 [cline 配置教程](https://lingke112.apifox.cn/doc-8014712.md): 
+- 各种插件/软件使用教程 [aider 配置教程](https://lingke112.apifox.cn/doc-8014713.md): 
+- 各种插件/软件使用教程 [Cursor 配置教程](https://lingke112.apifox.cn/doc-8014714.md): 
+- 各种插件/软件使用教程 [lobechat 设置教程](https://lingke112.apifox.cn/doc-8014715.md): 
+- 各种插件/软件使用教程 [ChatBox(推荐使用)](https://lingke112.apifox.cn/doc-8014716.md): 
+- 各种插件/软件使用教程 [开源gpt_academic](https://lingke112.apifox.cn/doc-8014717.md): 
+- 各种插件/软件使用教程 [nextchat 设置教程](https://lingke112.apifox.cn/doc-8014718.md): 
+- 各种插件/软件使用教程 [zotero gpt 配置方法](https://lingke112.apifox.cn/doc-8014719.md): 
+- 各种插件/软件使用教程 [CLAUDE DEV 配置教程](https://lingke112.apifox.cn/doc-8014720.md): 
+- 各种插件/软件使用教程 [沉浸式翻译 设置gpt翻译](https://lingke112.apifox.cn/doc-8014721.md): 
+- 各种插件/软件使用教程 [浏览器插件ChatGPT Sidebar](https://lingke112.apifox.cn/doc-8014722.md): 
+- 各种插件/软件使用教程 [chatgpt-on-wechat 配置教程](https://lingke112.apifox.cn/doc-8014723.md): 
+- 各种插件/软件使用教程 [chatgpt GPT Academic 学术优化配置gpt教程](https://lingke112.apifox.cn/doc-8014724.md): 
+- 各种插件/软件使用教程 [RikkaHub 配置教程](https://lingke112.apifox.cn/doc-8014725.md): 
+- 各种插件/软件使用教程 [coze 工作流使用中转API 教程 ](https://lingke112.apifox.cn/doc-8014726.md): 
+- 各种插件/软件使用教程 [n8n 工作流获取本地图片生成视频例子](https://lingke112.apifox.cn/doc-8014727.md): 
+- 帮助中心 [AI返回字段: 思考相关](https://lingke112.apifox.cn/doc-8014728.md): 
+- 帮助中心 [HTTP状态码及其含义](https://lingke112.apifox.cn/doc-8014729.md): 
+- 帮助中心 [自建图床API](https://lingke112.apifox.cn/doc-8014730.md): 
+
+## API Docs
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT音频（Audio） [GPT-4o-audio](https://lingke112.apifox.cn/api-403923651.md): 官方文档：https://platform.openai.com/docs/api-reference/chat/create
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT音频（Audio） [音频转文字 whisper-1](https://lingke112.apifox.cn/api-403923652.md): 官方文档：https://platform.openai.com/docs/guides/speech-to-text
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT音频（Audio） [音频转文字 gpt-4o-transcribe](https://lingke112.apifox.cn/api-403923653.md): 官方文档：https://platform.openai.com/docs/guides/speech-to-text
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT音频（Audio） [创建语音 gpt-4o-mini-tts](https://lingke112.apifox.cn/api-403923654.md): 官方文档：https://platform.openai.com/docs/guides/text-to-speech
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT音频（Audio） [创建翻译 (不支持)](https://lingke112.apifox.cn/api-403923655.md): 
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天补全 （流式）](https://lingke112.apifox.cn/api-403923656.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天补全 （非流） ](https://lingke112.apifox.cn/api-403923657.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天识图 （流式）](https://lingke112.apifox.cn/api-403923658.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天识图 （流式） best64](https://lingke112.apifox.cn/api-403923659.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天识图 （非流） ](https://lingke112.apifox.cn/api-403923660.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天创作图 （非流）](https://lingke112.apifox.cn/api-403923661.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [官方Function calling调用](https://lingke112.apifox.cn/api-403923662.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [官方N测试](https://lingke112.apifox.cn/api-403923663.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [列出模型](https://lingke112.apifox.cn/api-403923664.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天函数调用](https://lingke112.apifox.cn/api-403923665.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建结构化输出](https://lingke112.apifox.cn/api-403923666.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [控制推理模型努力程度](https://lingke112.apifox.cn/api-403923667.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天补全 qwen-mt-turbo](https://lingke112.apifox.cn/api-403923668.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [创建聊天补全  deepseek v3.1思考程度 (流式）](https://lingke112.apifox.cn/api-403923669.md): 
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT聊天（Chat） [deepseek-ocr 识别](https://lingke112.apifox.cn/api-403923670.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT自动补全（Completions） [创建完成](https://lingke112.apifox.cn/api-403923671.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > ChatGpt 接口 > ChatGPT嵌入（Embeddings） [创建嵌入](https://lingke112.apifox.cn/api-403923672.md): 获取给定输入的矢量表示，机器学习模型和算法可以轻松使用该表示。
+- 聊天(Chat) > ChatGpt 接口 > Web 搜索 [web搜索](https://lingke112.apifox.cn/api-403923673.md): 参考文档：https://platform.openai.com/docs/api-reference/chat/create
+- 聊天(Chat) > Anthropic Claude 接口 [创建聊天补全 （流式） [原生格式]](https://lingke112.apifox.cn/api-403923674.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建函数调用 （流式） [原生格式] ](https://lingke112.apifox.cn/api-403923675.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建思考聊天  [原生格式]  ](https://lingke112.apifox.cn/api-403923676.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建思考聊天 ](https://lingke112.apifox.cn/api-403923677.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建聊天补全 （流式）](https://lingke112.apifox.cn/api-403923678.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建聊天补全 （非流） ](https://lingke112.apifox.cn/api-403923679.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建聊天识图 （流式）](https://lingke112.apifox.cn/api-403923680.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [创建聊天识图 （非流）](https://lingke112.apifox.cn/api-403923681.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [PDF支持  [原生格式]   ](https://lingke112.apifox.cn/api-403923682.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > Anthropic Claude 接口 [PDF支持  [原生格式]    base64格式](https://lingke112.apifox.cn/api-403923683.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [文本生成](https://lingke112.apifox.cn/api-403923684.md): 官方文档：https://ai.google.dev/gemini-api/docs/text-generation?hl=zh-cn#multi-turn-conversations
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [文本生成-流 ](https://lingke112.apifox.cn/api-403923685.md): 官方文档：https://ai.google.dev/gemini-api/docs/text-generation?hl=zh-cn#multi-turn-conversations
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [文本生成+思考-流 ](https://lingke112.apifox.cn/api-403923686.md): 官方文档：https://ai.google.dev/gemini-api/docs/text-generation?hl=zh-cn#multi-turn-conversations
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [图片生成](https://lingke112.apifox.cn/api-403923687.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [图片生成 gemini-2.5-flash-image](https://lingke112.apifox.cn/api-403923688.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn#gemini-image-editing
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [图片生成 gemini-2.5-flash-image 控制宽高比](https://lingke112.apifox.cn/api-403923689.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn#gemini-image-editing
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [图片生成 gemini-3-pro-image-preview 控制宽高比 +清晰度](https://lingke112.apifox.cn/api-403923690.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn#gemini-image-editing
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [图片编辑 ](https://lingke112.apifox.cn/api-403923691.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn#gemini-image-editing
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [图片理解](https://lingke112.apifox.cn/api-403923692.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-understanding?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [格式化输出](https://lingke112.apifox.cn/api-403923693.md): 官方文档：https://ai.google.dev/gemini-api/docs/structured-output?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [函数调用](https://lingke112.apifox.cn/api-403923694.md): 官方文档：https://ai.google.dev/gemini-api/docs/function-calling?hl=zh-cn&example=meeting
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [文档理解](https://lingke112.apifox.cn/api-403923695.md): 官方文档：https://ai.google.dev/gemini-api/docs/document-processing?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [URL context [原生格式]  ](https://lingke112.apifox.cn/api-403923696.md): 官方文档：https://ai.google.dev/gemini-api/docs/document-processing?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [代码执行](https://lingke112.apifox.cn/api-403923697.md): 官方文档：https://ai.google.dev/gemini-api/docs/document-processing?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [google search](https://lingke112.apifox.cn/api-403923698.md): 官方文档：https://ai.google.dev/gemini-api/docs/document-processing?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [视频理解](https://lingke112.apifox.cn/api-403923699.md): 官方文档：https://ai.google.dev/gemini-api/docs/video-understanding?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [URL context](https://lingke112.apifox.cn/api-403923700.md): 官方文档：https://ai.google.dev/gemini-api/docs/url-context?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [视频理解-url [原生格式]  开发中](https://lingke112.apifox.cn/api-403923701.md): 官方文档：https://ai.google.dev/gemini-api/docs/video-understanding?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [Imagen 4 开发中](https://lingke112.apifox.cn/api-403923702.md): 官方文档：https://ai.google.dev/gemini-api/docs/image-generation?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [音频理解](https://lingke112.apifox.cn/api-403923703.md): 官方文档：https://ai.google.dev/gemini-api/docs/url-context?hl=zh-cn
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [Embeddings](https://lingke112.apifox.cn/api-403923704.md): 官方文档：https://ai.google.dev/gemini-api/docs/text-generation?hl=zh-cn#multi-turn-conversations
+- 聊天(Chat) > 谷歌Gemini 接口 > 原生格式 [文本生成 gemini-3-pro-preview:generateContent](https://lingke112.apifox.cn/api-403923705.md): 官方文档：https://ai.google.dev/gemini-api/docs/text-generation?hl=zh-cn#multi-turn-conversations
+- 聊天(Chat) > 谷歌Gemini 接口 > chat兼容格式 [gemini图片创作接口 [chat兼容格式]](https://lingke112.apifox.cn/api-403923706.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > 谷歌Gemini 接口 > chat兼容格式 [聊天接口 [chat兼容格式]](https://lingke112.apifox.cn/api-403923707.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > 谷歌Gemini 接口 > chat兼容格式 [聊天接口-思考1 [chat兼容格式] ](https://lingke112.apifox.cn/api-403923708.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > 谷歌Gemini 接口 > chat兼容格式 [聊天接口-思考2 [chat兼容格式] ](https://lingke112.apifox.cn/api-403923709.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > 谷歌Gemini 接口 > chat兼容格式 [识图接口 [chat兼容格式]](https://lingke112.apifox.cn/api-403923710.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Chat) > 谷歌Gemini 接口 > chat兼容格式 [聊天+读取文件接口 [chat兼容格式] ](https://lingke112.apifox.cn/api-403923711.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 聊天(Responses) [创建模型响应](https://lingke112.apifox.cn/api-403923712.md): https://platform.openai.com/docs/api-reference/responses/create
+- 聊天(Responses) [创建函数调用](https://lingke112.apifox.cn/api-403923713.md): https://platform.openai.com/docs/api-reference/responses/create
+- 聊天(Responses) [创建模型响应(流式返回)](https://lingke112.apifox.cn/api-403923714.md): https://platform.openai.com/docs/api-reference/responses/create
+- 聊天(Responses) [创建模型响应 (控制思考长度)](https://lingke112.apifox.cn/api-403923715.md): https://platform.openai.com/docs/api-reference/responses/create
+- 聊天(Responses) [创建网络搜索](https://lingke112.apifox.cn/api-403923716.md): https://platform.openai.com/docs/api-reference/responses/create
+- 聊天(Responses) [创建模型响应 gpt-5启用思考](https://lingke112.apifox.cn/api-403923717.md): https://platform.openai.com/docs/api-reference/responses/create
+- 聊天(Responses) [创建函数调用 Copy](https://lingke112.apifox.cn/api-403923718.md): https://platform.openai.com/docs/api-reference/responses/create
+- 绘画模型 > Midjourney [上传图片](https://lingke112.apifox.cn/api-403923719.md): 官方文档：https://docs.midjourney.com/hc/en-us/articles/33329380893325-Managing-Image-Uploads
+- 绘画模型 > Midjourney [提交Imagine任务](https://lingke112.apifox.cn/api-403923720.md): 官方文档：https://docs.midjourney.com/hc/en-us/articles/32023408776205-Prompt-Basics
+- 绘画模型 > Midjourney [根据任务ID 查询任务状态](https://lingke112.apifox.cn/api-403923721.md): 
+- 绘画模型 > Midjourney [根据ID列表查询任务](https://lingke112.apifox.cn/api-403923722.md): 
+- 绘画模型 > Midjourney [获取任务图片的seed](https://lingke112.apifox.cn/api-403923723.md): 
+- 绘画模型 > Midjourney [执行Action动作](https://lingke112.apifox.cn/api-403923724.md): 官方文档：https://docs.midjourney.com/hc/en-us/articles/32804058614669-Upscalers
+- 绘画模型 > Midjourney [提交Blend任务](https://lingke112.apifox.cn/api-403923725.md): 官方文档：https://docs.midjourney.com/hc/en-us/articles/32635189884557-Blend-Images-on-Discord
+- 绘画模型 > Midjourney [提交Describe任务](https://lingke112.apifox.cn/api-403923726.md): 官方文档：https://docs.midjourney.com/hc/en-us/articles/32497889043981-Describe
+- 绘画模型 > Midjourney [提交Modal](https://lingke112.apifox.cn/api-403923727.md): 
+- 绘画模型 > Ideogram [Generate 3.0（文生图）Generate ](https://lingke112.apifox.cn/api-403923728.md): 使用 Ideogram 3.0 模型，根据给定的提示和可选参数同步生成图像
+- 绘画模型 > Ideogram [Generate 3.0（图片编辑）Edit](https://lingke112.apifox.cn/api-403923729.md): 使用 Ideogram 3.0 模型，根据给定的提示和可选参数同步生成图像
+- 绘画模型 > Ideogram [Generate 3.0（图片重制）Remix ](https://lingke112.apifox.cn/api-403923730.md): 使用 Ideogram 3.0 模型，根据给定的提示和可选参数同步生成图像
+- 绘画模型 > Ideogram [Generate 3.0（图片重构）Reframe ](https://lingke112.apifox.cn/api-403923731.md): 使用 Ideogram 3.0 模型，根据给定的提示和可选参数同步生成图像
+- 绘画模型 > Ideogram [Generate 3.0（替换背景） Replace Background](https://lingke112.apifox.cn/api-403923732.md): 使用 Ideogram 3.0 模型，根据给定的提示和可选参数同步生成图像
+- 绘画模型 > Ideogram [ideogram（文生图）](https://lingke112.apifox.cn/api-403923733.md): Generates images synchronously based on a given prompt and optional parameters.
+- 绘画模型 > Ideogram [Remix（混合图）](https://lingke112.apifox.cn/api-403923734.md): 官方文档：https://developer.ideogram.ai/api-reference/api-reference/remix
+- 绘画模型 > Ideogram [Upscale（放大高清）](https://lingke112.apifox.cn/api-403923735.md): 官方文档：https://developer.ideogram.ai/api-reference/api-reference/upscale
+- 绘画模型 > Ideogram [Describe（描述）](https://lingke112.apifox.cn/api-403923736.md): 官方文档：https://developer.ideogram.ai/api-reference/api-reference/describe
+- 绘画模型 > GPT Image 系列 [创建  gpt-image-1](https://lingke112.apifox.cn/api-403923737.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > GPT Image 系列 [编辑  gpt-image-1](https://lingke112.apifox.cn/api-403923738.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > GPT Image 系列 [蒙版  gpt-image-1](https://lingke112.apifox.cn/api-403923739.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > GPT Image 系列 [创建  gpt-image-1.5](https://lingke112.apifox.cn/api-403923740.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > GPT Image 系列 [编辑  gpt-image-1.5](https://lingke112.apifox.cn/api-403923741.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > GPT Image 系列 [蒙版  gpt-image-1.5](https://lingke112.apifox.cn/api-403923742.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > 即梦绘画 [创建绘画](https://lingke112.apifox.cn/api-403923743.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > 即梦绘画 [编辑图片](https://lingke112.apifox.cn/api-403923744.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > DALL·E 3 [创建 DALL·E 3](https://lingke112.apifox.cn/api-403923745.md): [图片](https://platform.openai.com/docs/api-reference/images)
+- 绘画模型 > FLUX 系列 > gpt 兼容格式 [Flux 创建（OpenAI dall-e-3格式）](https://lingke112.apifox.cn/api-403923746.md): [图片](https://platform.openai.com/docs/api-reference/images)
+- 绘画模型 > FLUX 系列 > gpt 兼容格式 [Flux编辑（OpenAI dall-e-3格式）](https://lingke112.apifox.cn/api-403923747.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 绘画模型 > FLUX 系列 > Replicate 官方格式 [创建任务 black-forest-labs/flux-kontext-dev](https://lingke112.apifox.cn/api-403923748.md): 官方文档: https://replicate.com/black-forest-labs/flux-kontext-dev
+- 绘画模型 > FLUX 系列 > Replicate 官方格式 [查询任务](https://lingke112.apifox.cn/api-403923749.md): 官方文档: https://replicate.com/black-forest-labs/flux-kontext-max
+- 绘画模型 > 豆包系列 [doubao-seedream-3-0-t2i-250415](https://lingke112.apifox.cn/api-403923750.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seededit-3-0-i2i-250628](https://lingke112.apifox.cn/api-403923751.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-0-250828-文生图](https://lingke112.apifox.cn/api-403923752.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-0-250828-图生图](https://lingke112.apifox.cn/api-403923753.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-0-250828-多图生图 ](https://lingke112.apifox.cn/api-403923754.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-5-251128 文生图（纯文本输入单图输出）](https://lingke112.apifox.cn/api-403923755.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-5-251128  图文生图（单图输入单图输出）](https://lingke112.apifox.cn/api-403923756.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-5-251128  多图融合（多图输入单图输出）](https://lingke112.apifox.cn/api-403923757.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-5-251128  组图输出（多图输出）](https://lingke112.apifox.cn/api-403923758.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-5-251128  单张图生组图](https://lingke112.apifox.cn/api-403923759.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > 豆包系列 [doubao-seedream-4-5-251128  多参考图生组图](https://lingke112.apifox.cn/api-403923760.md): 给定提示和/或输入图像，模型将生成新图像。
+- 绘画模型 > Fal.ai平台 [获取请求结果 ](https://lingke112.apifox.cn/api-403923761.md): 
+- 绘画模型 > Fal.ai平台 [/fal-ai/nano-banana 文生图](https://lingke112.apifox.cn/api-403923762.md): 官方文档: https://fal.ai/models/fal-ai/nano-banana
+- 绘画模型 > Fal.ai平台 [/fal-ai/nano-banana/edit 图片编辑](https://lingke112.apifox.cn/api-403923763.md): 官方文档: https://fal.ai/models/fal-ai/nano-banana/edit
+- 绘画模型 > 千问 Qwen-Image 系列 [qwen-image-edit-2509](https://lingke112.apifox.cn/api-403923764.md): 给定提示和/或输入图像，模型将生成新图像。
+- 视频模型 > veo 视频生成 > 视频统一格式 [创建视频](https://lingke112.apifox.cn/api-403923765.md): 
+- 视频模型 > veo 视频生成 > 视频统一格式 [创建视频，带图片](https://lingke112.apifox.cn/api-403923766.md): 
+- 视频模型 > veo 视频生成 > 视频统一格式 [查询任务](https://lingke112.apifox.cn/api-403923767.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > veo 视频生成 > 视频统一格式 [创建视频（参考图）](https://lingke112.apifox.cn/api-403923768.md): 
+- 视频模型 > veo 视频生成 > OpenAI 视频格式  [openai 创建视频，带图片](https://lingke112.apifox.cn/api-403923769.md): 
+- 视频模型 > veo 视频生成 > OpenAI 视频格式  [openai 查询任务](https://lingke112.apifox.cn/api-403923770.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > veo 视频生成 > OpenAI 视频格式  [openai 下载视频](https://lingke112.apifox.cn/api-403923771.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > luma 视频生成 > 官方API格式 [提交生成视频任务](https://lingke112.apifox.cn/api-403923772.md): 官方文档：https://docs.lumalabs.ai/docs/video-generation
+- 视频模型 > luma 视频生成 > 官方API格式 [扩展视频](https://lingke112.apifox.cn/api-403923773.md): 官方文档：https://docs.lumalabs.ai/docs/video-generation
+- 视频模型 > luma 视频生成 > 查询任务 [查询单个任务](https://lingke112.apifox.cn/api-403923774.md): "state": "completed" 枚举值： "pending", "processing", "completed", "failed"
+- 视频模型 > luma 视频生成 > 查询任务 [批量获取任务](https://lingke112.apifox.cn/api-403923775.md): "state": "completed" 枚举值： "pending", "processing", "completed", "failed"
+- 视频模型 > Runway 视频生成 [提交视频生成任务](https://lingke112.apifox.cn/api-403923785.md): 官方文档：https://docs.dev.runwayml.com/api/#tag/Start-generating/paths/~1v1~1image_to_video/post
+- 视频模型 > Runway 视频生成 [查询视频任务(免费)](https://lingke112.apifox.cn/api-403923786.md): 
+- 视频模型 > 即梦 视频生成 > 视频统一格式 [创建视频](https://lingke112.apifox.cn/api-403923789.md): 
+- 视频模型 > 即梦 视频生成 > 视频统一格式 [查询任务](https://lingke112.apifox.cn/api-403923790.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > 即梦 视频生成 [提交视频生成任务](https://lingke112.apifox.cn/api-403923787.md): 
+- 视频模型 > 即梦 视频生成 [查询视频任务(免费)](https://lingke112.apifox.cn/api-403923788.md): TaskStatus:
+- 视频模型 > 海螺 视频生成 [提交视频生成任务 ](https://lingke112.apifox.cn/api-403923791.md): 官方文档：https://www.minimax.io/platform/document/Model%3Fkey=684261f14c5738213294faa7?key=66d1439376e52fcee2853049&document=video_generation
+- 视频模型 > 海螺 视频生成 [视频任务状态查询](https://lingke112.apifox.cn/api-403923792.md): 
+- 视频模型 > 海螺 视频生成 [图生视频](https://lingke112.apifox.cn/api-403923793.md): 官方文档：https://www.minimax.io/platform/document/Model%3Fkey=684261f14c5738213294faa7?key=66d1439376e52fcee2853049&document=video_generation
+- 视频模型 > 海螺 视频生成 [首尾帧视频](https://lingke112.apifox.cn/api-403923794.md): 官方文档：https://www.minimax.io/platform/document/Model%3Fkey=684261f14c5738213294faa7?key=66d1439376e52fcee2853049&document=video_generation
+- 视频模型 > 豆包 视频生成 [文生视频示例](https://lingke112.apifox.cn/api-403923795.md): 官方文档：https://www.volcengine.com/docs/82379/1520757
+- 视频模型 > 豆包 视频生成 [图生视频-首帧](https://lingke112.apifox.cn/api-403923796.md): 官方文档：https://www.volcengine.com/docs/82379/1520757
+- 视频模型 > 豆包 视频生成 [seedance-lite-首尾帧](https://lingke112.apifox.cn/api-403923797.md): 
+- 视频模型 > 豆包 视频生成 [图生视频-base64编码](https://lingke112.apifox.cn/api-403923798.md): 官方文档：https://www.volcengine.com/docs/82379/1520757
+- 视频模型 > 豆包 视频生成 [seedance-lite-参考图](https://lingke112.apifox.cn/api-403923799.md): 官方文档：https://www.volcengine.com/docs/82379/1520757
+- 视频模型 > 豆包 视频生成 [查询单个任务](https://lingke112.apifox.cn/api-403923800.md): 
+- 视频模型 > 豆包 视频生成 [查询视频生成任务列表-默认](https://lingke112.apifox.cn/api-403923801.md): 
+- 视频模型 > 豆包 视频生成 [查询视频生成任务列表-搜索多个任务 ID](https://lingke112.apifox.cn/api-403923802.md): 
+- 视频模型 > sora 视频生成 > 统一视频格式 [查询任务 ](https://lingke112.apifox.cn/api-403923804.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > sora 视频生成 > 统一视频格式 [创建视频，带图片  sora-2](https://lingke112.apifox.cn/api-403923805.md): 
+- 视频模型 > sora 视频生成 > 统一视频格式 [创建视频 sora-2](https://lingke112.apifox.cn/api-403923806.md): 
+- 视频模型 > sora 视频生成 > 统一视频格式 [创建视频 sora-2-pro](https://lingke112.apifox.cn/api-403923807.md): 
+- 视频模型 > sora 视频生成 > 统一视频格式 [创建视频 （带 Character）](https://lingke112.apifox.cn/api-403923808.md): 
+- 视频模型 > sora 视频生成 > chat格式 [创建视频](https://lingke112.apifox.cn/api-403923809.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > sora 视频生成 > chat格式 [创建视频, 带图片](https://lingke112.apifox.cn/api-403923810.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > sora 视频生成 > chat格式 [连续修改生成视频](https://lingke112.apifox.cn/api-403923811.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [openai 创建视频，带图片](https://lingke112.apifox.cn/api-403923812.md): 
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [使用故事板创建视频](https://lingke112.apifox.cn/api-403923813.md): 
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [openai 创建视频，带图片 私有模式](https://lingke112.apifox.cn/api-403923814.md): 
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [openai 创建视频（带Character）](https://lingke112.apifox.cn/api-403923815.md): 
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [openai 编辑视频](https://lingke112.apifox.cn/api-403923816.md): 
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [openai 下载视频](https://lingke112.apifox.cn/api-403923817.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > sora 视频生成 > OpenAI官方视频格式 [openai 查询任务](https://lingke112.apifox.cn/api-403923818.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > sora 视频生成 [创建角色](https://lingke112.apifox.cn/api-403923803.md): 
+- 视频模型 > grok 视频生成 > 视频统一格式 [创建视频 ](https://lingke112.apifox.cn/api-403923819.md): 
+- 视频模型 > grok 视频生成 > 视频统一格式 [查询任务 ](https://lingke112.apifox.cn/api-403923820.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 视频模型 > 通义万象 视频生成 [生成视频](https://lingke112.apifox.cn/api-403923821.md): 
+- 视频模型 > 通义万象 视频生成 [视频查询](https://lingke112.apifox.cn/api-403923822.md): 
+- GPTs 相关 [GPTs对话](https://lingke112.apifox.cn/api-403923823.md): 模型名称格式为：gpt-4-gizmo-*，系统会自动进行识别
+- 系统API [获取令牌列表](https://lingke112.apifox.cn/api-403923824.md): 
+- 系统API [新增令牌](https://lingke112.apifox.cn/api-403923825.md): 
+- 系统API [获取令牌支持模型](https://lingke112.apifox.cn/api-403923826.md): 
+- 系统API [获取账号信息](https://lingke112.apifox.cn/api-403923827.md): 
+- 系统API [修改令牌](https://lingke112.apifox.cn/api-403923828.md): 
+- 系统API [搜索令牌](https://lingke112.apifox.cn/api-403923829.md): 
+- 系统API [删除令牌](https://lingke112.apifox.cn/api-403923830.md): 
+- 文生音乐 Suno > 任务提交 [生成歌曲(灵感模式)](https://lingke112.apifox.cn/api-403923832.md): 
+- 文生音乐 Suno > 任务提交 [生成歌曲(自定义模式)](https://lingke112.apifox.cn/api-403923833.md): 
+- 文生音乐 Suno > 任务提交 [生成歌曲(续写模式)](https://lingke112.apifox.cn/api-403923834.md): 
+- 文生音乐 Suno > 任务提交 [生成歌曲(歌手风格)](https://lingke112.apifox.cn/api-403923835.md): # 接入步骤
+- 文生音乐 Suno > 任务提交 [生成歌曲(上传歌曲二次创作)](https://lingke112.apifox.cn/api-403923836.md): 
+- 文生音乐 Suno > 任务提交 [生成歌曲(拼接歌曲)](https://lingke112.apifox.cn/api-403923837.md): 
+- 文生音乐 Suno > 任务提交 [生成歌词](https://lingke112.apifox.cn/api-403923838.md): 
+- 文生音乐 Suno > 任务提交 [歌曲拼接](https://lingke112.apifox.cn/api-403923840.md): 
+- 文生音乐 Suno > 查询接口 [批量获取任务](https://lingke112.apifox.cn/api-403923841.md): 
+- 文生音乐 Suno > 查询接口 [查询单个任务](https://lingke112.apifox.cn/api-403923842.md): 
+- 文生音乐 Suno > 查询接口 [获取wav](https://lingke112.apifox.cn/api-403923843.md): 
+- Rerank 重排序模型 [重排序](https://lingke112.apifox.cn/api-403923844.md): 给定一个提示，该模型将返回一个或多个预测的完成，并且还可以返回每个位置的替代标记的概率。
+- 可灵 Kling 平台 > 文生视频 [文生视频](https://lingke112.apifox.cn/api-403923845.md): 
+- 可灵 Kling 平台 > 文生视频 [查询任务（单个）](https://lingke112.apifox.cn/api-403923846.md): 
+- 可灵 Kling 平台 > 图生视频 [图生视频](https://lingke112.apifox.cn/api-403923847.md): 
+- 可灵 Kling 平台 > 图生视频 [查询任务（单个）](https://lingke112.apifox.cn/api-403923848.md): 
+- 可灵 Kling 平台 > Omni-Video [Omni-Video](https://lingke112.apifox.cn/api-403923849.md): 
+- 可灵 Kling 平台 > Omni-Video [查询任务（单个）](https://lingke112.apifox.cn/api-403923850.md): 
+- 可灵 Kling 平台 > 多图参考生视频 [多图参考生视频](https://lingke112.apifox.cn/api-403923851.md): 
+- 可灵 Kling 平台 > 多图参考生视频 [查询任务（单个）](https://lingke112.apifox.cn/api-403923852.md): 
+- 可灵 Kling 平台 > 多模态视频编辑 [初始化待编辑视频](https://lingke112.apifox.cn/api-403923853.md): 
+- 可灵 Kling 平台 > 多模态视频编辑 [增加视频选区](https://lingke112.apifox.cn/api-403923854.md): 
+- 可灵 Kling 平台 > 多模态视频编辑 [删减视频选区](https://lingke112.apifox.cn/api-403923855.md): 
+- 可灵 Kling 平台 > 多模态视频编辑 [预览已选区视频](https://lingke112.apifox.cn/api-403923856.md): 
+- 可灵 Kling 平台 > 多模态视频编辑 [多模态视频](https://lingke112.apifox.cn/api-403923857.md): 
+- 可灵 Kling 平台 > 多模态视频编辑 [查询任务（单个）](https://lingke112.apifox.cn/api-403923858.md): 
+- 可灵 Kling 平台 > 视频延长 [视频延长](https://lingke112.apifox.cn/api-403923859.md): 
+- 可灵 Kling 平台 > 视频延长 [查询任务（单个）](https://lingke112.apifox.cn/api-403923860.md): 
+- 可灵 Kling 平台 > 视频特效 [视频特效](https://lingke112.apifox.cn/api-403923861.md): 
+- 可灵 Kling 平台 > 视频特效 [查询任务（单个）](https://lingke112.apifox.cn/api-403923862.md): 
+- 可灵 Kling 平台 > 图像生成 [图像生成](https://lingke112.apifox.cn/api-403923863.md): 
+- 可灵 Kling 平台 > 图像生成 [查询任务（单个）](https://lingke112.apifox.cn/api-403923864.md): 
+- 可灵 Kling 平台 > 多图参考生图 [多图参考生图](https://lingke112.apifox.cn/api-403923865.md): 
+- 可灵 Kling 平台 > 多图参考生图 [查询任务（单个）](https://lingke112.apifox.cn/api-403923866.md): 
+- 可灵 Kling 平台 > Omni-Image [Omni-Image](https://lingke112.apifox.cn/api-403923867.md): 
+- 可灵 Kling 平台 > Omni-Image [查询任务（单个）](https://lingke112.apifox.cn/api-403923868.md): 
+- 可灵 Kling 平台 > 扩图 [扩图](https://lingke112.apifox.cn/api-403923869.md): 
+- 可灵 Kling 平台 > 扩图 [查询任务（单个）](https://lingke112.apifox.cn/api-403923870.md): 
+- 可灵 Kling 平台 > 图像识别 [图像识别](https://lingke112.apifox.cn/api-403923871.md): 
+- 可灵 Kling 平台 > 数字人 [数字人](https://lingke112.apifox.cn/api-403923872.md): 
+- 可灵 Kling 平台 > 数字人 [查询任务（单个）](https://lingke112.apifox.cn/api-403923873.md): 
+- 可灵 Kling 平台 > 文生音效 [文生音效](https://lingke112.apifox.cn/api-403923874.md): 
+- 可灵 Kling 平台 > 文生音效 [查询任务（单个）](https://lingke112.apifox.cn/api-403923875.md): 
+- 可灵 Kling 平台 > 视频生音效 [视频生音效](https://lingke112.apifox.cn/api-403923876.md): 
+- 可灵 Kling 平台 > 视频生音效 [查询任务（单个）](https://lingke112.apifox.cn/api-403923877.md): 
+- 可灵 Kling 平台 > 语音合成 [语音合成](https://lingke112.apifox.cn/api-403923878.md): 
+- 可灵 Kling 平台 > 虚拟试穿 [虚拟试穿](https://lingke112.apifox.cn/api-403923879.md): 
+- 可灵 Kling 平台 > 虚拟试穿 [查询任务（单个）](https://lingke112.apifox.cn/api-403923880.md): 
+- 可灵 Kling 平台 > 对口型 [人脸识别](https://lingke112.apifox.cn/api-403923881.md): 
+- 可灵 Kling 平台 > 对口型 [对口型](https://lingke112.apifox.cn/api-403923882.md): 
+- 可灵 Kling 平台 > 对口型 [查询任务（单个）](https://lingke112.apifox.cn/api-403923883.md): 
+- 可灵 Kling 平台 > 自定义音色 [自定义音色](https://lingke112.apifox.cn/api-403923884.md): 
+- 可灵 Kling 平台 > 自定义音色 [查询自定义音色（单个）](https://lingke112.apifox.cn/api-403923885.md): 
+- Replicate 聚合平台 [查询任务](https://lingke112.apifox.cn/api-403923886.md): 官方文档: https://replicate.com/black-forest-labs/flux-kontext-max
+- Replicate 聚合平台 [创建任务-通过模型version（predictions）](https://lingke112.apifox.cn/api-403923887.md): version models 支持以下
+- Replicate 聚合平台 [创建任务 stability-ai/stable-diffusion](https://lingke112.apifox.cn/api-403923888.md): 官方文档: https://replicate.com/stability-ai/stable-diffusion
+- Replicate 聚合平台 [创建任务 stability-ai/sdxl](https://lingke112.apifox.cn/api-403923889.md): 官方文档: https://replicate.com/stability-ai/sdxl
+- Replicate 聚合平台 [创建任务 stability-ai/stable-diffusion-inpainting](https://lingke112.apifox.cn/api-403923890.md): 官方文档: https://replicate.com/stability-ai/stable-diffusion-inpainting
+- Replicate 聚合平台 [创建任务 stability-ai/stable-diffusion-img2img](https://lingke112.apifox.cn/api-403923891.md): 官方文档: https://replicate.com/stability-ai/stable-diffusion-img2img
+- Replicate 聚合平台 [创建任务 lucataco/flux-schnell-lora](https://lingke112.apifox.cn/api-403923892.md): 官方文档: https://replicate.com/lucataco/flux-schnell-lora
+- Replicate 聚合平台 [创建任务 lucataco/flux-dev-lora](https://lingke112.apifox.cn/api-403923893.md): 官方文档: https://replicate.com/lucataco/flux-dev-lora
+- Replicate 聚合平台 [创建任务 andreasjansson/stable-diffusion-animation](https://lingke112.apifox.cn/api-403923894.md): 官方文档:https://replicate.com/andreasjansson/stable-diffusion-animation
+- Replicate 聚合平台 [创建任务 sujaykhandekar/object-removal](https://lingke112.apifox.cn/api-403923895.md): 官方文档:https://replicate.com/sujaykhandekar/object-removal
+- Replicate 聚合平台 [创建任务 cjwbw/rembg](https://lingke112.apifox.cn/api-403923896.md): 官方文档:https://replicate.com/cjwbw/rembg
+- Replicate 聚合平台 [创建任务 lucataco/animate-diff](https://lingke112.apifox.cn/api-403923897.md): 官方文档:https://replicate.com/lucataco/animate-diff
+- Replicate 聚合平台 [创建任务 ideogram-ai/ideogram-v2-turbo](https://lingke112.apifox.cn/api-403923898.md): 官方文档:https://replicate.com/ideogram-ai/ideogram-v2-turbo
+- Replicate 聚合平台 [创建任务 black-forest-labs/flux-kontext-dev](https://lingke112.apifox.cn/api-403923899.md): 官方文档: https://replicate.com/black-forest-labs/flux-kontext-dev
+- Replicate 聚合平台 [创建任务 minimax/video-01-live](https://lingke112.apifox.cn/api-403923900.md): 官方文档:https://replicate.com/minimax/video-01-live
+- Replicate 聚合平台 [创建任务 minimax/video-01](https://lingke112.apifox.cn/api-403923901.md): 官方文档:https://replicate.com/minimax/video-01
+- Replicate 聚合平台 [创建任务 recraft-ai/recraft-v3](https://lingke112.apifox.cn/api-403923902.md): 官方文档:https://replicate.com/recraft-ai/recraft-v3
+- Replicate 聚合平台 [创建任务 recraft-ai/recraft-v3-svg](https://lingke112.apifox.cn/api-403923903.md): 官方文档:https://replicate.com/recraft-ai/recraft-v3-svg
+- Replicate 聚合平台 [创建任务 black-forest-labs/flux-1.1-pro-ultra](https://lingke112.apifox.cn/api-403923904.md): 官方文档: https://replicate.com/black-forest-labs/flux-1.1-pro-ultra
+- Replicate 聚合平台 [创建任务 black-forest-labs/flux-kontext-pro](https://lingke112.apifox.cn/api-403923905.md): 官方文档: https://replicate.com/black-forest-labs/flux-kontext-pro
+- Replicate 聚合平台 [创建任务 black-forest-labs/flux-kontext-max](https://lingke112.apifox.cn/api-403923906.md): 官方文档: https://replicate.com/black-forest-labs/flux-kontext-max
+- Replicate 聚合平台 [创建任务 flux-kontext-apps/multi-image-kontext-max](https://lingke112.apifox.cn/api-403923907.md): 官方文档:https://replicate.com/flux-kontext-apps/multi-image-kontext-max
+- Replicate 聚合平台 [创建任务 flux-kontext-apps/multi-image-kontext-pro](https://lingke112.apifox.cn/api-403923908.md): 官方文档:https://replicate.com/flux-kontext-apps/multi-image-kontext-pro
+- Replicate 聚合平台 [创建任务 lucataco/remove-bg](https://lingke112.apifox.cn/api-403923909.md): 官方文档:https://replicate.com/lucataco/remove-bg
+- Replicate 聚合平台 [创建任务 riffusion/riffusion](https://lingke112.apifox.cn/api-403923910.md): 官方文档:https://replicate.com/riffusion/riffusion
+- Replicate 聚合平台 [创建任务 black-forest-labs/flux-fill-dev](https://lingke112.apifox.cn/api-403923911.md): 官方文档:https://replicate.com/black-forest-labs/flux-fill-dev
+- Replicate 聚合平台 [创建任务 black-forest-labs/flux-fill-pro](https://lingke112.apifox.cn/api-403923912.md): 官方文档:https://replicate.com/black-forest-labs/flux-fill-pro
+- Replicate 聚合平台 [创建任务 google/imagen-4-fast](https://lingke112.apifox.cn/api-403923913.md): 官方文档:https://replicate.com/google/imagen-4-fast
+- Replicate 聚合平台 [创建任务 google/imagen-4-ultra](https://lingke112.apifox.cn/api-403923914.md): 官方文档:https://replicate.com/google/imagen-4-ultra
+- Replicate 聚合平台 [创建任务 google/imagen-4](https://lingke112.apifox.cn/api-403923915.md): 官方文档:https://replicate.com/google/imagen-4
+- Replicate 聚合平台 [创建任务 prunaai/vace-14b](https://lingke112.apifox.cn/api-403923916.md): 官方文档:https://replicate.com/prunaai/vace-14b
+- Replicate 聚合平台 [创建任务 bytedance/seedream-4](https://lingke112.apifox.cn/api-403923917.md): 
+- Fal-ai 聚合平台 > falai-veo3 视频生成 [/fal-ai/veo3](https://lingke112.apifox.cn/api-403923941.md): 官方文档地址：https://fal.ai/models/fal-ai/veo3
+- Fal-ai 聚合平台 > falai-veo3 视频生成 [/fal-ai/veo3/fast/image-to-video](https://lingke112.apifox.cn/api-403923942.md): 官方文档地址：https://fal.ai/models/fal-ai/veo3/fast/image-to-video
+- Fal-ai 聚合平台 > falai-veo3 视频生成 [/fal-ai/veo3/fast](https://lingke112.apifox.cn/api-403923943.md): 官方文档地址：https://fal.ai/models/fal-ai/veo3/fast
+- Fal-ai 聚合平台 > falai-veo3 视频生成 [/fal-ai/veo3/requests/{request_id}](https://lingke112.apifox.cn/api-403923944.md): 
+- Fal-ai 聚合平台 > falai-veo3 视频生成 [/fal-ai/veo3/image-to-video](https://lingke112.apifox.cn/api-403923945.md): 官方文档：https://fal.ai/models/fal-ai/veo3/image-to-video
+- Fal-ai 聚合平台 [获取请求结果](https://lingke112.apifox.cn/api-403923918.md): 
+- Fal-ai 聚合平台 [/fal-ai/flux-1/dev](https://lingke112.apifox.cn/api-403923919.md): 官方文档: https://fal.ai/models/fal-ai/flux-1/dev
+- Fal-ai 聚合平台 [/fal-ai/flux-1/dev/image-to-image](https://lingke112.apifox.cn/api-403923920.md): 官方文档: https://fal.ai/models/fal-ai/flux-1/dev/image-to-image
+- Fal-ai 聚合平台 [/fal-ai/flux-1/dev/redux](https://lingke112.apifox.cn/api-403923921.md): 官方文档: https://fal.ai/models/fal-ai/flux-1/dev/redux
+- Fal-ai 聚合平台 [/fal-ai/flux-1/schnell/redux](https://lingke112.apifox.cn/api-403923922.md): 官方文档: https://fal.ai/models/fal-ai/flux-1/schnell/redux
+- Fal-ai 聚合平台 [/fal-ai/flux-pro/kontext](https://lingke112.apifox.cn/api-403923923.md): 官方文档: https://fal.ai/models/fal-ai/flux-pro/kontext
+- Fal-ai 聚合平台 [/fal-ai/flux-pro/kontext/text-to-image](https://lingke112.apifox.cn/api-403923924.md): 官方文档: https://fal.ai/models/fal-ai/flux-pro/kontext/text-to-image
+- Fal-ai 聚合平台 [/fal-ai/flux-pro/kontext/max](https://lingke112.apifox.cn/api-403923925.md): 官方文档:  https://fal.ai/models/fal-ai/flux-pro/kontext/max
+- Fal-ai 聚合平台 [/fal-ai/flux-pro/kontext/max/multi](https://lingke112.apifox.cn/api-403923926.md): 官方文档: https://fal.ai/models/fal-ai/flux-pro/kontext/max/multi
+- Fal-ai 聚合平台 [/fal-ai/wan/v2.2-a14b/image-to-image](https://lingke112.apifox.cn/api-403923927.md): 官方文档: https://fal.ai/models/fal-ai/wan/v2.2-a14b/image-to-image
+- Fal-ai 聚合平台 [/fal-ai/bytedance/seedream/v4/text-to-image](https://lingke112.apifox.cn/api-403923928.md): 官方文档: https://fal.ai/models/fal-ai/bytedance/seedream/v4/text-to-image
+- Fal-ai 聚合平台 [/fal-ai/bytedance/seedream/v4/edit](https://lingke112.apifox.cn/api-403923929.md): 官方文档: https://fal.ai/models/fal-ai/bytedance/seedream/v4/edit
+- Fal-ai 聚合平台 [/fal-ai/vidu/reference-to-image](https://lingke112.apifox.cn/api-403923930.md): 官方文档: https://fal.ai/models/fal-ai/vidu/reference-to-image
+- Fal-ai 聚合平台 [/fal-ai/imagen4/preview](https://lingke112.apifox.cn/api-403923931.md): 官方文档: https://fal.ai/models/fal-ai/imagen4/preview
+- Fal-ai 聚合平台 [/fal-ai/qwen-image-edit-lora](https://lingke112.apifox.cn/api-403923932.md): 官方文档: https://fal.ai/models/fal-ai/qwen-image-edit-lora
+- Fal-ai 聚合平台 [/fal-ai/qwen-image-edit-plus](https://lingke112.apifox.cn/api-403923933.md): 官方文档: https://fal.ai/models/fal-ai/qwen-image-edit-plus
+- Fal-ai 聚合平台 [/fal-ai/kling-video/v2.5-turbo/pro/text-to-video](https://lingke112.apifox.cn/api-403923934.md): 官方文档: https://fal.ai/models//fal-ai/kling-video/v2.5-turbo/pro/text-to-video
+- Fal-ai 聚合平台 [/fal-ai/kling-video/v2.5-turbo/pro/image-to-video](https://lingke112.apifox.cn/api-403923935.md): 官方文档: https://fal.ai/models/fal-ai/kling-video/v2.5-turbo/pro/image-to-video
+- Fal-ai 聚合平台 [/fal-ai/flux-lora](https://lingke112.apifox.cn/api-403923936.md): 官方文档: https://fal.ai/models/fal-ai/flux-lora
+- Fal-ai 聚合平台 [/fal-ai/flux-lora/image-to-image](https://lingke112.apifox.cn/api-403923937.md): 官方文档: https://fal.ai/models/fal-ai/flux-lora/image-to-image
+- Fal-ai 聚合平台 [/fal-ai/flux-lora/inpainting](https://lingke112.apifox.cn/api-403923938.md): 官方文档: https://fal.ai/models/fal-ai/flux-lora/inpainting
+- Fal-ai 聚合平台 [/fal-ai/kling-video/v2.5-turbo/pro/text-to-video](https://lingke112.apifox.cn/api-403923939.md): 
+- Fal-ai 聚合平台 [/fal-ai/qwen-image-edit-lora](https://lingke112.apifox.cn/api-403923940.md): 
+- 帮助中心 [上传图片到图床](https://lingke112.apifox.cn/api-403923946.md): 

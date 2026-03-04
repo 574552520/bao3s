@@ -1,0 +1,5 @@
+{
+  "name": "FlowForge 工作流",
+  "description": "用于构建复杂生成式 AI 管道的可视化工作流构建器，支持用户输入与后端模型参数之间的动态映射。",
+  "requestFramePermissions": []
+}

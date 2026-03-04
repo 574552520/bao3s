@@ -1,0 +1,544 @@
+<template>
+  <MainLayout>
+    <div class="w-full h-[calc(100vh-60px)] flex flex-col overflow-hidden">
+      <!-- 标题栏 -->
+      <div class="flex items-center justify-between px-4 py-2 border-b border-white/5 flex-shrink-0">
+        <div class="flex items-center gap-4">
+          <h1 class="text-lg font-bold text-white">{{ isEdit ? '编辑模板' : '创建新模板' }}</h1>
+          <!-- 基本信息内联 -->
+          <input v-model="form.name" required placeholder="模板名称" class="w-32 bg-gray-800 border border-white/10 rounded px-2 py-1 text-white text-sm" />
+          <select v-model="form.category" class="bg-gray-800 border border-white/10 rounded px-2 py-1 text-white text-sm">
+            <option value="ecommerce">电商带货</option>
+            <option value="plot">剧情反转</option>
+            <option value="transition">卡点变装</option>
+            <option value="other">其他</option>
+          </select>
+          <select v-model="form.template_type" class="bg-gray-800 border border-white/10 rounded px-2 py-1 text-white text-sm">
+            <option value="first_frame">首帧生成</option>
+            <option value="first_last_frame">首尾帧生成</option>
+          </select>
+          <input v-model="form.description" placeholder="描述" class="w-48 bg-gray-800 border border-white/10 rounded px-2 py-1 text-white text-sm" />
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" @click="$router.back()" class="px-3 py-1.5 rounded text-gray-400 hover:text-white hover:bg-white/5 text-sm">取消</button>
+          <button @click="handleSubmit" :disabled="isSubmitting" class="bg-gradient-to-r from-brand-primary to-purple-600 text-white px-4 py-1.5 rounded text-sm font-medium disabled:opacity-50 flex items-center">
+            <Loader2 v-if="isSubmitting" class="w-3 h-3 mr-1 animate-spin" />
+            {{ isSubmitting ? '保存中...' : '保存' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- 首帧/尾帧 Tab 切换（仅首尾帧模式显示） -->
+      <div v-if="form.template_type === 'first_last_frame'" class="flex px-4 pt-2 gap-2 flex-shrink-0">
+        <button @click="activeTab = 'first'" :class="['px-4 py-1.5 rounded-t text-sm font-medium transition-colors', activeTab === 'first' ? 'bg-amber-500/20 text-amber-400 border-b-2 border-amber-400' : 'text-gray-400 hover:text-white']">
+          首帧配置
+        </button>
+        <button @click="activeTab = 'last'" :class="['px-4 py-1.5 rounded-t text-sm font-medium transition-colors', activeTab === 'last' ? 'bg-purple-500/20 text-purple-400 border-b-2 border-purple-400' : 'text-gray-400 hover:text-white']">
+          尾帧配置
+        </button>
+      </div>
+
+      <!-- 主内容区：三列布局 -->
+      <div class="flex-1 grid grid-cols-12 gap-3 p-4 min-h-0">
+        
+        <!-- 左列：图片区域 (3/12 = 25%) -->
+        <div class="col-span-3 flex flex-col gap-3 min-h-0">
+          <!-- 参考图 -->
+          <div class="flex-1 flex flex-col min-h-0">
+            <label class="text-xs text-gray-400 mb-1 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span>
+              {{ activeTab === 'last' ? '尾帧参考图' : '首帧参考图' }}
+            </label>
+            <div v-if="currentReferenceUrl || currentReferencePending" class="flex-1 relative bg-gray-900 rounded-lg overflow-hidden group cursor-pointer" @click="openImagePreview(currentReferencePending || getAssetUrl(currentReferenceUrl))">
+              <img :src="currentReferencePending || getAssetUrl(currentReferenceUrl)" class="w-full h-full object-contain" />
+              <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <ZoomIn class="w-6 h-6 text-white" />
+              </div>
+              <button type="button" @click.stop="clearCurrentImage('reference')" class="absolute top-1 right-1 w-5 h-5 bg-red-500 rounded-full text-white text-xs hover:bg-red-600 flex items-center justify-center">×</button>
+            </div>
+            <div v-else-if="currentFixedUrl || currentFixedPending" class="flex-1 bg-gray-900/30 rounded-lg flex flex-col items-center justify-center text-gray-600 border border-dashed border-gray-700">
+              <Upload class="w-5 h-5 mb-1 opacity-50" />
+              <span class="text-xs">删除固定图后可用</span>
+            </div>
+            <label v-else class="flex-1 cursor-pointer block">
+              <input type="file" accept="image/*" @change="(e) => handleCurrentUpload(e, 'reference')" class="hidden" />
+              <div 
+                class="h-full bg-gray-900/50 rounded-lg flex flex-col items-center justify-center text-gray-500 border border-dashed border-gray-600 hover:border-amber-500/50 hover:bg-amber-500/5 transition-colors"
+                :class="{ 'border-amber-500 bg-amber-500/10': dragOver === 'reference' }"
+                @dragover.prevent="dragOver = 'reference'"
+                @dragleave.prevent="dragOver = null"
+                @drop.prevent="(e) => handleDrop(e, 'reference')"
+              >
+                <Upload class="w-6 h-6 mb-1" />
+                <span class="text-xs">{{ dragOver === 'reference' ? '松开上传' : '拖拽或点击上传' }}</span>
+                <span class="text-xs text-gray-600 mt-0.5">LLM 分析风格</span>
+              </div>
+            </label>
+          </div>
+          
+          <!-- 固定图 -->
+          <div class="flex-1 flex flex-col min-h-0">
+            <label class="text-xs text-gray-400 mb-1 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-blue-400 mr-1.5"></span>
+              {{ activeTab === 'last' ? '尾帧固定图' : '首帧固定图' }}
+            </label>
+            <div v-if="currentFixedUrl || currentFixedPending" class="flex-1 relative bg-gray-900 rounded-lg overflow-hidden group cursor-pointer" @click="openImagePreview(currentFixedPending || getAssetUrl(currentFixedUrl))">
+              <img :src="currentFixedPending || getAssetUrl(currentFixedUrl)" class="w-full h-full object-contain" />
+              <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                <ZoomIn class="w-6 h-6 text-white" />
+              </div>
+              <button type="button" @click.stop="clearCurrentImage('fixed')" class="absolute top-1 right-1 w-5 h-5 bg-red-500 rounded-full text-white text-xs hover:bg-red-600 flex items-center justify-center">×</button>
+            </div>
+            <div v-else-if="currentReferenceUrl || currentReferencePending" class="flex-1 bg-gray-900/30 rounded-lg flex flex-col items-center justify-center text-gray-600 border border-dashed border-gray-700">
+              <Upload class="w-5 h-5 mb-1 opacity-50" />
+              <span class="text-xs">删除参考图后可用</span>
+            </div>
+            <label v-else class="flex-1 cursor-pointer block">
+              <input type="file" accept="image/*" @change="(e) => handleCurrentUpload(e, 'fixed')" class="hidden" />
+              <div 
+                class="h-full bg-gray-900/50 rounded-lg flex flex-col items-center justify-center text-gray-500 border border-dashed border-gray-600 hover:border-blue-500/50 hover:bg-blue-500/5 transition-colors"
+                :class="{ 'border-blue-500 bg-blue-500/10': dragOver === 'fixed' }"
+                @dragover.prevent="dragOver = 'fixed'"
+                @dragleave.prevent="dragOver = null"
+                @drop.prevent="(e) => handleDrop(e, 'fixed')"
+              >
+                <Upload class="w-6 h-6 mb-1" />
+                <span class="text-xs">{{ dragOver === 'fixed' ? '松开上传' : '拖拽或点击上传' }}</span>
+                <span class="text-xs text-gray-600 mt-0.5">跳过 LLM+图像生成</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 中列：提示词区域 (5/12 ≈ 42%) -->
+        <div class="col-span-5 flex flex-col gap-3 min-h-0">
+          <!-- 系统提示词 -->
+          <div class="flex-1 flex flex-col min-h-0">
+            <label class="text-xs text-gray-400 mb-1">系统提示词 (指导 LLM 如何分析参考图)</label>
+            <textarea 
+              v-model="currentSystemPrompt" 
+              placeholder="指导AI如何分析参考图并生成图像提示词..." 
+              class="flex-1 w-full bg-gray-900/50 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-600 font-mono text-xs resize-none focus:border-amber-500/50 focus:outline-none"
+            ></textarea>
+          </div>
+          
+          <!-- 图像提示词 -->
+          <div class="flex-1 flex flex-col min-h-0">
+            <label class="text-xs text-gray-400 mb-1">图像提示词 (无参考图时的默认提示词)</label>
+            <textarea 
+              v-model="currentImagePrompt" 
+              :placeholder="activeTab === 'last' ? '尾帧图像生成提示词...' : '首帧图像生成提示词...'"
+              class="flex-1 w-full bg-gray-900/50 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-600 font-mono text-xs resize-none focus:border-blue-500/50 focus:outline-none"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- 右列：预览素材 (4/12 ≈ 33%) -->
+        <div class="col-span-4 flex flex-col gap-3 min-h-0">
+          <!-- 预览视频 -->
+          <div class="flex-[3] flex flex-col min-h-0">
+            <label class="text-xs text-emerald-400 mb-1 font-medium">预览视频</label>
+            <div v-if="form.preview_video || pendingUploads.preview_video" class="flex-1 relative bg-black rounded-lg overflow-hidden">
+              <video 
+                :src="pendingUploads.preview_video || getAssetUrl(form.preview_video)" 
+                controls 
+                class="w-full h-full object-contain"
+              ></video>
+              <button type="button" @click="clearImage('preview_video')" class="absolute top-1 right-1 w-5 h-5 bg-red-500 rounded-full text-white text-xs hover:bg-red-600 flex items-center justify-center">×</button>
+            </div>
+            <label v-else class="flex-1 cursor-pointer block">
+              <input type="file" accept="video/*" @change="handleVideoSelect" class="hidden" />
+              <div class="h-full bg-gray-900/50 rounded-lg flex flex-col items-center justify-center text-gray-500 border border-dashed border-gray-600 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-colors">
+                <Video class="w-8 h-8 mb-2" />
+                <span class="text-sm">上传预览视频</span>
+                <span class="text-xs text-gray-600 mt-1">用于模板卡片展示</span>
+              </div>
+            </label>
+          </div>
+          
+          <!-- 缩略图 -->
+          <div class="flex-1 flex flex-col min-h-0">
+            <label class="text-xs text-gray-400 mb-1">缩略图 (自动从视频提取)</label>
+            <div v-if="form.thumbnail || thumbnailPreview" class="flex-1 bg-gray-900 rounded-lg overflow-hidden cursor-pointer group" @click="openImagePreview(thumbnailPreview || getAssetUrl(form.thumbnail))">
+              <img :src="thumbnailPreview || getAssetUrl(form.thumbnail)" class="w-full h-full object-contain" />
+            </div>
+            <div v-else class="flex-1 bg-gray-900/30 rounded-lg flex items-center justify-center text-gray-600 border border-dashed border-gray-700">
+              <ImageIcon class="w-5 h-5 mr-2" />
+              <span class="text-xs">上传视频后自动提取</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部：视频生成提示词 -->
+      <div class="px-4 pb-4 flex-shrink-0">
+        <div class="bg-gray-800/60 rounded-lg border border-white/5 p-3">
+          <label class="text-xs text-blue-400 font-medium mb-1 block">视频生成提示词</label>
+          <textarea 
+            v-model="form.video_prompt" 
+            required 
+            rows="2" 
+            placeholder="描述视频的运动效果，如：镜头缓慢拉近，展示产品，周围环境自然生动..." 
+            class="w-full bg-gray-900/50 border border-white/10 rounded px-3 py-2 text-white placeholder-gray-600 font-mono text-sm resize-none focus:border-blue-500/50 focus:outline-none"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 图片预览弹窗 -->
+    <div v-if="previewImage" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90" @click="previewImage = null">
+      <div class="relative max-w-[90vw] max-h-[90vh]">
+        <img :src="previewImage" class="max-w-full max-h-[90vh] object-contain rounded-lg" />
+        <button @click="previewImage = null" class="absolute top-2 right-2 w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full text-white flex items-center justify-center text-xl backdrop-blur">×</button>
+      </div>
+    </div>
+  </MainLayout>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, onMounted, computed, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import MainLayout from '../../components/Layout/MainLayout.vue';
+import apiClient from '../../api/client';
+import { uploadTemplateAssets } from '../../api';
+import { Upload, Video, Image as ImageIcon, Loader2, ZoomIn } from 'lucide-vue-next';
+
+const route = useRoute();
+const router = useRouter();
+
+const templateId = ref<string | null>(null);
+const isSubmitting = ref(false);
+const thumbnailPreview = ref<string | null>(null);
+const previewImage = ref<string | null>(null);
+const activeTab = ref<'first' | 'last'>('first');
+const dragOver = ref<string | null>(null);
+
+// 打开图片预览
+const openImagePreview = (url: string) => {
+  if (url) previewImage.value = url;
+};
+
+// 处理拖拽上传
+const pendingUploads = reactive<Record<string, string>>({});
+const pendingFiles = reactive<Record<string, File>>({});
+
+const isEdit = computed(() => {
+  const id = route.params.id as string;
+  return id && id !== 'new';
+});
+
+const form = ref({
+  name: '',
+  description: '',
+  category: 'ecommerce',
+  template_type: 'first_frame',
+  image_prompt: '',
+  video_prompt: '',
+  fixed_frame_position: 'last',
+  thumbnail: '',
+  preview_video: '',
+  fixed_frame_url: '',
+  first_frame_reference_url: '',
+  first_frame_system_prompt: '',
+  first_frame_fixed_url: '',
+  last_frame_reference_url: '',
+  last_frame_system_prompt: '',
+  last_frame_fixed_url: '',
+  last_frame_image_prompt: ''
+});
+
+// 计算属性：当前 Tab 对应的数据
+const currentReferenceUrl = computed(() => {
+  return activeTab.value === 'last' ? form.value.last_frame_reference_url : form.value.first_frame_reference_url;
+});
+
+const currentFixedUrl = computed(() => {
+  return activeTab.value === 'last' ? form.value.last_frame_fixed_url : form.value.first_frame_fixed_url;
+});
+
+const currentReferencePending = computed(() => {
+  return activeTab.value === 'last' ? pendingUploads.last_frame_reference : pendingUploads.first_frame_reference;
+});
+
+const currentFixedPending = computed(() => {
+  return activeTab.value === 'last' ? pendingUploads.last_frame_fixed : pendingUploads.first_frame_fixed;
+});
+
+const currentSystemPrompt = computed({
+  get: () => activeTab.value === 'last' ? form.value.last_frame_system_prompt : form.value.first_frame_system_prompt,
+  set: (val) => {
+    if (activeTab.value === 'last') {
+      form.value.last_frame_system_prompt = val;
+    } else {
+      form.value.first_frame_system_prompt = val;
+    }
+  }
+});
+
+const currentImagePrompt = computed({
+  get: () => activeTab.value === 'last' ? form.value.last_frame_image_prompt : form.value.image_prompt,
+  set: (val) => {
+    if (activeTab.value === 'last') {
+      form.value.last_frame_image_prompt = val;
+    } else {
+      form.value.image_prompt = val;
+    }
+  }
+});
+
+const getAssetUrl = (path: string) => {
+  if (!path) return '';
+  if (path.startsWith('http') || path.startsWith('/')) return path;
+  return '/' + path;
+};
+
+watch(() => route.params.id, (newId) => {
+  if (newId && newId !== 'new') {
+    templateId.value = newId as string;
+  } else {
+    templateId.value = null;
+  }
+}, { immediate: true });
+
+const loadTemplate = async () => {
+  if (!templateId.value) return;
+  try {
+    const res = await apiClient.get(`/admin/templates/${templateId.value}`);
+    form.value = { ...form.value, ...res };
+  } catch (e) {
+    console.error('Failed to load template', e);
+  }
+};
+
+// 处理当前 Tab 的图片上传
+const handleCurrentUpload = async (e: Event, type: 'reference' | 'fixed') => {
+  const input = e.target as HTMLInputElement;
+  if (!input.files || !input.files[0]) return;
+
+  const file = input.files[0];
+  const key = activeTab.value === 'last'
+    ? (type === 'reference' ? 'last_frame_reference' : 'last_frame_fixed')
+    : (type === 'reference' ? 'first_frame_reference' : 'first_frame_fixed');
+
+    try {
+    // 转换为 JPEG 格式后保存
+    const jpegBlob = await convertToJpeg(file);
+    const jpegFile = new File([jpegBlob], 'image.jpg', { type: 'image/jpeg' });
+    pendingFiles[key] = jpegFile;
+    pendingUploads[key] = URL.createObjectURL(jpegBlob);
+  } catch (err) {
+    console.error('图片转换失败:', err);
+    alert('图片处理失败，请重试');
+  }
+};
+
+// 处理拖拽上传
+const handleDrop = async (e: DragEvent, type: 'reference' | 'fixed') => {
+  dragOver.value = null;
+  const files = e.dataTransfer?.files;
+  if (!files || files.length === 0) return;
+
+  const file = files[0];
+  if (!file.type.startsWith('image/')) {
+    alert('请上传图片文件');
+    return;
+  }
+
+  const key = activeTab.value === 'last'
+    ? (type === 'reference' ? 'last_frame_reference' : 'last_frame_fixed')
+    : (type === 'reference' ? 'first_frame_reference' : 'first_frame_fixed');
+
+  try {
+    // 转换为 JPEG 格式后保存
+    const jpegBlob = await convertToJpeg(file);
+    const jpegFile = new File([jpegBlob], 'image.jpg', { type: 'image/jpeg' });
+    pendingFiles[key] = jpegFile;
+    pendingUploads[key] = URL.createObjectURL(jpegBlob);
+    console.log(`[TemplateForm] 已拖拽并转换为 JPEG: ${key}`);
+  } catch (err) {
+    console.error('图片转换失败:', err);
+    alert('图片处理失败，请重试');
+  }
+};
+
+// 清除当前 Tab 的图片
+const clearCurrentImage = (type: 'reference' | 'fixed') => {
+  const key = activeTab.value === 'last'
+    ? (type === 'reference' ? 'last_frame_reference' : 'last_frame_fixed')
+    : (type === 'reference' ? 'first_frame_reference' : 'first_frame_fixed');
+  
+  if (pendingUploads[key]) {
+    URL.revokeObjectURL(pendingUploads[key]);
+    delete pendingUploads[key];
+    delete pendingFiles[key];
+  }
+
+  const urlKey = key + '_url';
+  if (urlKey in form.value) {
+    (form.value as any)[urlKey] = '';
+  }
+};
+
+// 将任意图片转换为 JPEG 格式
+const convertToJpeg = async (file: File): Promise<Blob> => {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        reject(new Error('无法创建画布'));
+        return;
+      }
+      // 白色背景（处理透明 PNG）
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob((blob) => {
+        if (blob) {
+          console.log(`[TemplateForm] 图片转换: ${file.name} -> JPEG, ${(blob.size / 1024).toFixed(1)}KB`);
+          resolve(blob);
+        } else {
+          reject(new Error('图片转换失败'));
+        }
+      }, 'image/jpeg', 0.9);
+    };
+    img.onerror = () => reject(new Error('图片加载失败'));
+    img.src = URL.createObjectURL(file);
+  });
+};
+
+// 清除图片
+const clearImage = (type: string) => {
+  if (pendingUploads[type]) {
+    URL.revokeObjectURL(pendingUploads[type]);
+    delete pendingUploads[type];
+    delete pendingFiles[type];
+  }
+  if (type === 'preview_video') {
+    form.value.preview_video = '';
+    form.value.thumbnail = '';
+    thumbnailPreview.value = null;
+  }
+};
+
+// 视频选择
+const handleVideoSelect = async (e: Event) => {
+  const input = e.target as HTMLInputElement;
+  if (!input.files || !input.files[0]) return;
+  
+  const file = input.files[0];
+  pendingFiles['preview_video'] = file;
+  pendingUploads['preview_video'] = URL.createObjectURL(file);
+  
+  try {
+    const blob = await extractFirstFrame(file);
+    pendingFiles['thumbnail'] = new File([blob], 'thumbnail.jpg', { type: 'image/jpeg' });
+    thumbnailPreview.value = URL.createObjectURL(blob);
+  } catch (e) {
+    console.error('Failed to extract frame', e);
+  }
+};
+
+const extractFirstFrame = (videoFile: File): Promise<Blob> => {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.muted = true;
+    video.playsInline = true;
+    
+    video.onloadeddata = () => { video.currentTime = 0.1; };
+    video.onseeked = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) { reject(new Error('No context')); return; }
+      ctx.drawImage(video, 0, 0);
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('No blob'));
+      }, 'image/jpeg', 0.9);
+      URL.revokeObjectURL(video.src);
+    };
+    video.onerror = () => reject(new Error('Video error'));
+    video.src = URL.createObjectURL(videoFile);
+  });
+};
+
+const handleSubmit = async () => {
+  // 前端表单验证
+  if (!form.value.name?.trim()) {
+    alert('请填写模板名称');
+    return;
+  }
+  if (!form.value.video_prompt?.trim()) {
+    alert('请填写视频生成提示词');
+    return;
+  }
+  
+  isSubmitting.value = true;
+  try {
+    let res;
+    if (templateId.value) {
+      res = await apiClient.put(`/admin/templates/${templateId.value}`, form.value);
+    } else {
+      res = await apiClient.post('/admin/templates', form.value);
+      templateId.value = res.id;
+    }
+    
+    const filesToUpload = Object.keys(pendingFiles);
+    if (filesToUpload.length > 0 && templateId.value) {
+      const formData = new FormData();
+      for (const key of filesToUpload) {
+        formData.append(key, pendingFiles[key]);
+      }
+      const uploadRes = await uploadTemplateAssets(templateId.value, formData);
+      if (uploadRes) {
+        form.value = { ...form.value, ...uploadRes };
+      }
+      console.log(`[TemplateForm] 上传响应: ${JSON.stringify(uploadRes)}`);
+      for (const key of filesToUpload) {
+        if (pendingUploads[key]) URL.revokeObjectURL(pendingUploads[key]);
+        delete pendingUploads[key];
+        delete pendingFiles[key];
+      }
+      thumbnailPreview.value = null;
+    }
+    
+    alert('保存成功');
+    if (!isEdit.value) {
+      router.replace(`/admin/templates/${templateId.value}`);
+    }
+  } catch (e: any) {
+    console.error('Failed to save', e);
+    // 提取错误信息
+    let errorMsg = '保存失败';
+    if (e?.response?.data?.detail) {
+      // FastAPI 返回的错误格式
+      const detail = e.response.data.detail;
+      if (typeof detail === 'string') {
+        errorMsg = detail;
+      } else if (Array.isArray(detail)) {
+        // Pydantic 验证错误格式
+        errorMsg = detail.map((err: any) => `${err.loc?.join('.')}: ${err.msg}`).join('\n');
+      }
+    } else if (e?.message) {
+      errorMsg = e.message;
+    }
+    alert(errorMsg);
+  } finally {
+    isSubmitting.value = false;
+  }
+};
+
+onMounted(() => {
+  if (templateId.value) loadTemplate();
+});
+
+watch(templateId, (newId) => {
+  if (newId) loadTemplate();
+});
+</script>

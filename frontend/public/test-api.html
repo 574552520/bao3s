@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API 测试</title>
+</head>
+<body>
+    <h1>测试 /api/admin/templates 端点</h1>
+    <button onclick="testAPI()">点击测试</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = '请求中...';
+            
+            try {
+                const response = await fetch('/api/admin/templates?include_inactive=true');
+                const data = await response.json();
+                resultEl.textContent = JSON.stringify(data, null, 2);
+                console.log('API Response:', data);
+                console.log('Templates count:', data.items?.length);
+            } catch (error) {
+                resultEl.textContent = 'Error: ' + error.message;
+                console.error('API Error:', error);
+            }
+        }
+        
+        // 自动执行
+        testAPI();
+    </script>
+</body>
+</html>

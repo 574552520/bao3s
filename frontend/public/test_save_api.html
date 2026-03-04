@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试保存 API</title>
+</head>
+<body>
+    <h1>测试保存生成结果 API</h1>
+    <button onclick="testSaveAPI()">测试 API</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testSaveAPI() {
+            const result = document.getElementById('result');
+            result.textContent = '正在测试...';
+
+            try {
+                // 创建 FormData
+                const formData = new FormData();
+                formData.append('template_id', '8bc2195e-b0fe-4e22-a449-7b58ed78d837'); // 真实的模板ID
+                formData.append('output_video', 'https://example.com/test-video.mp4');
+                formData.append('user_inputs', JSON.stringify({
+                    input_1: '测试值'
+                }));
+
+                console.log('发送请求到: http://localhost:8000/api/tasks/save-generated');
+                
+                const response = await fetch('http://localhost:8000/api/tasks/save-generated', {
+                    method: 'POST',
+                    body: formData
+                    // 不要设置 Content-Type，让浏览器自动添加 boundary
+                });
+
+                console.log('响应状态:', response.status);
+                
+                if (!response.ok) {
+                    const error = await response.text();
+                    result.textContent = `错误 ${response.status}: ${error}`;
+                    return;
+                }
+
+                const data = await response.json();
+                result.textContent = `成功！\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                result.textContent = `异常: ${error.message}`;
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

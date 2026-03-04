@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Build/cache/logs
+.ruff_cache/
+.pytest_cache/
+.cache/
+*.log
+
+# Local data and binaries
+*.db
+*.sqlite
+*.sqlite3
+*.exe
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Project-specific runtime dirs
+storage/
+data/
+
+nul

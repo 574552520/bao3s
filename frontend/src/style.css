@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-gray-950 text-white font-sans antialiased;
+  /* 优化滚动性能 */
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局过渡动画优化 */
+* {
+  @apply border-gray-800;
+}
+
+/* 修复视频元素边缘问题 */
+video {
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+  vertical-align: top;
+  background: black;
+  /* 硬件加速 */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* 修复图片元素边缘问题 */
+img {
+  display: block;
+  vertical-align: top;
+  /* 防止图片拖拽时的 ghost image */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+#app {
+  @apply min-h-screen flex flex-col;
+}
+
+/* Custom scrollbar optimized */
+::-webkit-scrollbar {
+  width: 6px; /* 更细 */
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent; /* 透明轨道 */
+}
+::-webkit-scrollbar-thumb {
+  background: #374151; /* gray-700 */
+  border-radius: 99px; /* 圆角 */
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563; /* gray-600 */
+}
+
+/* 动画工具类 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* GPU 加速类 */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}

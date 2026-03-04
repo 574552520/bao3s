@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频路径诊断</title>
+    <style>
+        body {
+            font-family: monospace;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #111;
+            color: #0f0;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #000;
+            border: 1px solid #0f0;
+            border-radius: 4px;
+        }
+        h2 { color: #0ff; margin-top: 0; }
+        .test { margin: 10px 0; }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        .info { color: #fa0; }
+        video {
+            width: 100%;
+            max-width: 400px;
+            background: #000;
+            border: 1px solid #0f0;
+        }
+        input, button {
+            padding: 8px 12px;
+            margin: 5px;
+            background: #222;
+            color: #0f0;
+            border: 1px solid #0f0;
+            font-family: monospace;
+        }
+        button:hover {
+            background: #0f0;
+            color: #000;
+            cursor: pointer;
+        }
+        code {
+            background: #222;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 视频路径诊断工具</h1>
+
+    <div class="section">
+        <h2>环境信息</h2>
+        <div id="env-info"></div>
+    </div>
+
+    <div class="section">
+        <h2>测试 1: 从主窗口加载视频</h2>
+        <p>路径: <input type="text" id="path1" value="/storage/templates/" style="width: 400px;"></p>
+        <button onclick="testMain()">测试</button>
+        <div id="result1" class="test"></div>
+        <video id="video1" controls></video>
+    </div>
+
+    <div class="section">
+        <h2>测试 2: 从 iframe 加载视频</h2>
+        <p>路径: <input type="text" id="path2" value="/storage/templates/" style="width: 400px;"></p>
+        <button onclick="testIframe()">测试</button>
+        <div id="result2" class="test"></div>
+        <iframe id="testFrame" style="width: 100%; height: 400px; border: 1px solid #0f0; background: #000;"></iframe>
+    </div>
+
+    <script>
+        // 显示环境信息
+        document.getElementById('env-info').innerHTML = `
+            <p><strong>当前位置:</strong> <code>${window.location.href}</code></p>
+            <p><strong>协议:</strong> <code>${window.location.protocol}</code></p>
+            <p><strong>主机:</strong> <code>${window.location.host}</code></p>
+            <p><strong>端口:</strong> <code>${window.location.port}</code></p>
+            <p><strong>是否在 iframe 中:</strong> <code>${window.self !== window.top ? 'YES' : 'NO'}</code></p>
+        `;
+
+        function testMain() {
+            const path = document.getElementById('path1').value;
+            const video = document.getElementById('video1');
+            const result = document.getElementById('result1');
+            
+            result.innerHTML = `<p class="info">⏳ 测试中: ${path}</p>`;
+            
+            video.src = path;
+            
+            const timeout = setTimeout(() => {
+                result.innerHTML += `<p class="error">⏱️ 超时：5秒内未加载</p>`;
+            }, 5000);
+            
+            video.onloadstart = () => {
+                result.innerHTML += `<p class="info">📡 loadstart - 开始加载</p>`;
+            };
+            
+            video.onloadedmetadata = () => {
+                clearTimeout(timeout);
+                result.innerHTML += `<p class="success">✓ loadedmetadata - 元数据已加载</p>`;
+                result.innerHTML += `<p class="info">实际 URL: <code>${video.currentSrc}</code></p>`;
+            };
+            
+            video.onloadeddata = () => {
+                result.innerHTML += `<p class="success">✓ loadeddata - 视频已加载</p>`;
+            };
+            
+            video.onerror = (e) => {
+                clearTimeout(timeout);
+                result.innerHTML += `<p class="error">✗ 错误: ${video.error?.message || '未知错误'}</p>`;
+                result.innerHTML += `<p class="error">错误代码: ${video.error?.code}</p>`;
+                result.innerHTML += `<p class="error">实际 URL: <code>${video.currentSrc}</code></p>`;
+            };
+        }
+
+        function testIframe() {
+            const path = document.getElementById('path2').value;
+            const iframe = document.getElementById('testFrame');
+            const result = document.getElementById('result2');
+            
+            result.innerHTML = `<p class="info">⏳ 在 iframe 中测试: ${path}</p>`;
+            
+            // 创建一个包含视频的 HTML 页面
+            const html = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>
+                        body { 
+                            background: #000; 
+                            color: #0f0; 
+                            font-family: monospace; 
+                            padding: 20px; 
+                        }
+                        video {
+                            width: 100%;
+                            background: #000;
+                            border: 1px solid #0f0;
+                        }
+                        .log { margin: 10px 0; }
+                        .success { color: #0f0; }
+                        .error { color: #f00; }
+                        .info { color: #fa0; }
+                    </style>
+                </head>
+                <body>
+                    <h3>iframe 内部测试</h3>
+                    <p>当前位置: <code id="location"></code></p>
+                    <p>视频路径: <code>${path}</code></p>
+                    <div id="log"></div>
+                    <video id="video" src="${path}" controls></video>
+                    
+                    <script>
+                        document.getElementById('location').textContent = window.location.href;
+                        const video = document.getElementById('video');
+                        const log = document.getElementById('log');
+                        
+                        function addLog(msg, className = 'info') {
+                            log.innerHTML += '<div class="log ' + className + '">' + msg + '</div>';
+                            // 通知父窗口
+                            window.parent.postMessage({ type: 'log', message: msg }, '*');
+                        }
+                        
+                        addLog('🎬 iframe 已加载');
+                        addLog('📡 视频 src: ' + video.src);
+                        
+                        video.onloadstart = () => addLog('⏳ loadstart', 'info');
+                        video.onloadedmetadata = () => {
+                            addLog('✓ loadedmetadata', 'success');
+                            addLog('实际 URL: ' + video.currentSrc, 'info');
+                        };
+                        video.onloadeddata = () => addLog('✓ loadeddata - 视频已加载', 'success');
+                        video.onerror = () => {
+                            addLog('✗ 加载失败: ' + (video.error?.message || '未知错误'), 'error');
+                            addLog('错误代码: ' + video.error?.code, 'error');
+                            addLog('实际 URL: ' + video.currentSrc, 'error');
+                        };
+                    <\/script>
+                </body>
+                </html>
+            `;
+            
+            // 监听来自 iframe 的消息
+            window.addEventListener('message', function handler(e) {
+                if (e.data.type === 'log') {
+                    result.innerHTML += `<p>${e.data.message}</p>`;
+                }
+            });
+            
+            // 写入 iframe
+            iframe.srcdoc = html;
+        }
+    </script>
+</body>
+</html>

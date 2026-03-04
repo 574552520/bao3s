@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频加载测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #111;
+            color: #fff;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #222;
+            border-radius: 8px;
+        }
+        video {
+            width: 100%;
+            max-width: 400px;
+            background: #000;
+            border: 1px solid #444;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #333;
+            border: 1px solid #555;
+            color: #fff;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+        .log {
+            background: #000;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .success { color: #0f0; }
+        .error { color: #f00; }
+        .info { color: #0cf; }
+    </style>
+</head>
+<body>
+    <h1>🎥 视频加载测试工具</h1>
+    
+    <div class="test-section">
+        <h2>测试 1: 直接路径</h2>
+        <p>输入视频路径（例如：/storage/templates/preview_xxx.mp4）</p>
+        <input type="text" id="path1" value="/storage/templates/" placeholder="/storage/templates/preview_xxx.mp4">
+        <button onclick="testVideo1()">加载视频</button>
+        <div id="log1" class="log"></div>
+        <video id="video1" controls></video>
+    </div>
+
+    <div class="test-section">
+        <h2>测试 2: 完整 URL</h2>
+        <p>输入完整URL（例如：http://localhost:5173/storage/templates/preview_xxx.mp4）</p>
+        <input type="text" id="path2" value="http://localhost:5173/storage/templates/" placeholder="完整URL">
+        <button onclick="testVideo2()">加载视频</button>
+        <div id="log2" class="log"></div>
+        <video id="video2" controls></video>
+    </div>
+
+    <div class="test-section">
+        <h2>测试 3: 获取模板列表</h2>
+        <button onclick="fetchTemplates()">获取模板</button>
+        <button onclick="clearLog3()" style="background: #666; margin-left: 10px;">清空日志</button>
+        <div id="log3" class="log"></div>
+        <div id="templates"></div>
+    </div>
+
+    <script>
+        function log(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const time = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+            container.innerHTML += `<div class="${className}">[${time}] ${message}</div>`;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function testVideo1() {
+            const path = document.getElementById('path1').value;
+            const video = document.getElementById('video1');
+            const logId = 'log1';
+            
+            document.getElementById(logId).innerHTML = '';
+            log(logId, `开始测试路径: ${path}`);
+            
+            video.src = path;
+            
+            video.onloadstart = () => log(logId, '✓ loadstart - 开始加载', 'info');
+            video.onloadedmetadata = () => log(logId, '✓ loadedmetadata - 元数据已加载', 'success');
+            video.onloadeddata = () => log(logId, '✓ loadeddata - 数据已加载', 'success');
+            video.oncanplay = () => log(logId, '✓ canplay - 可以播放', 'success');
+            video.onerror = (e) => {
+                log(logId, `✗ error - 加载失败`, 'error');
+                log(logId, `错误代码: ${video.error?.code}`, 'error');
+                log(logId, `错误信息: ${video.error?.message}`, 'error');
+                log(logId, `实际URL: ${video.currentSrc}`, 'error');
+            };
+        }
+
+        function testVideo2() {
+            const path = document.getElementById('path2').value;
+            const video = document.getElementById('video2');
+            const logId = 'log2';
+            
+            document.getElementById(logId).innerHTML = '';
+            log(logId, `开始测试URL: ${path}`);
+            
+            video.src = path;
+            
+            video.onloadstart = () => log(logId, '✓ loadstart - 开始加载', 'info');
+            video.onloadedmetadata = () => log(logId, '✓ loadedmetadata - 元数据已加载', 'success');
+            video.onloadeddata = () => log(logId, '✓ loadeddata - 数据已加载', 'success');
+            video.oncanplay = () => log(logId, '✓ canplay - 可以播放', 'success');
+            video.onerror = (e) => {
+                log(logId, `✗ error - 加载失败`, 'error');
+                log(logId, `错误代码: ${video.error?.code}`, 'error');
+                log(logId, `错误信息: ${video.error?.message}`, 'error');
+                log(logId, `实际URL: ${video.currentSrc}`, 'error');
+            };
+        }
+
+        async function fetchTemplates() {
+            const logId = 'log3';
+            const container = document.getElementById('templates');
+            
+            document.getElementById(logId).innerHTML = '';
+            container.innerHTML = '';
+            
+            log(logId, '正在获取模板列表...');
+            
+            try {
+                const response = await fetch('/api/admin/templates');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                log(logId, `原始响应数据类型: ${typeof data}`);
+                log(logId, `原始响应数据: ${JSON.stringify(data).substring(0, 200)}...`);
+                
+                // API 返回格式是 { total: number, items: Template[] }
+                const templates = data.items || data;
+                const total = data.total || templates.length;
+                
+                log(logId, `✓ 获取成功，共 ${total} 个模板`, 'success');
+                
+                if (!Array.isArray(templates)) {
+                    log(logId, '✗ 返回数据格式错误，不是数组', 'error');
+                    log(logId, `实际数据类型: ${typeof templates}`, 'error');
+                    log(logId, `数据内容: ${JSON.stringify(data)}`, 'error');
+                    return;
+                }
+                
+                templates.forEach((template, index) => {
+                    log(logId, `\n模板 ${index + 1}: ${template.name}`);
+                    log(logId, `  └─ ID: ${template.id}`);
+                    log(logId, `  └─ preview_video: ${template.preview_video || '(无)'}`);
+                    log(logId, `  └─ workflow_config?.previewVideoUrl: ${template.workflow_config?.previewVideoUrl || '(无)'}`);
+                    
+                    if (template.preview_video) {
+                        const div = document.createElement('div');
+                        div.style.marginTop = '20px';
+                        div.style.padding = '10px';
+                        div.style.background = '#333';
+                        div.style.borderRadius = '4px';
+                        
+                        const videoId = `video_${template.id}`;
+                        const statusId = `status_${template.id}`;
+                        
+                        div.innerHTML = `
+                            <h4>${template.name}</h4>
+                            <p>路径: <code>${template.preview_video}</code></p>
+                            <p id="${statusId}" style="color: #fa0; font-size: 12px;">⏳ 加载中...</p>
+                            <video id="${videoId}" src="${template.preview_video}" controls style="width: 100%; max-width: 300px;"></video>
+                        `;
+                        container.appendChild(div);
+                        
+                        // 添加视频加载状态监听
+                        setTimeout(() => {
+                            const video = document.getElementById(videoId);
+                            const status = document.getElementById(statusId);
+                            
+                            video.onloadeddata = () => {
+                                status.textContent = '✓ 加载成功';
+                                status.style.color = '#0f0';
+                            };
+                            
+                            video.onerror = () => {
+                                status.textContent = `✗ 加载失败 (错误代码: ${video.error?.code})`;
+                                status.style.color = '#f00';
+                            };
+                        }, 100);
+                    }
+                });
+            } catch (error) {
+                log(logId, `✗ 获取失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 页面加载时的信息
+        window.onload = () => {
+            console.log('视频测试页面已加载');
+            console.log('当前位置:', window.location.href);
+        };
+        
+        function clearLog3() {
+            document.getElementById('log3').innerHTML = '';
+            document.getElementById('templates').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

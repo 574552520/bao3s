@@ -1,0 +1,57 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "mcp": {
+        "MiniMax": {
+        "type": "local",
+        "command": ["uvx", "minimax-coding-plan-mcp", "-y"],
+        "environment": {
+            "MINIMAX_API_KEY": "sk-api-w3JdfDQmKcjPORkKdnF1WztxSaiLhFVlBlwEt-R75gyNct5pFExc4WAdF8434z-D2vksuS32Vvcrmf1elWePRLlH9XDDseEAp6jZcskgfzLCZW1z2tE8bsI",
+            "MINIMAX_API_HOST": "https://api.minimaxi.com"
+        },
+        "enabled": true
+        }
+    },
+    "provider": {
+        "openrouter": {
+            "models": {
+                // 是你在 OpenCode 界面中看到的模型名字
+                "claude-sonnet-4-5-20250929-thinking": {
+                    // "id" 必须是官方支持的模型 ID
+                    "id": "claude-sonnet-4-5-20250929-thinking",
+                    "name": "lingke-claude-sonnet-4-5" // 显示的友好名称
+                },
+                "claude-haiku-4-5-20251001": {
+                    "id": "claude-haiku-4-5-20251001",
+                    "name": "lingke-claude-haiku-4-5-20251001"
+                },
+                "claude-opus-4-6": {
+                    "id": "claude-opus-4-6",
+                    "name": "lingke-claude-opus-4-6"
+                },
+                "gpt-5-nano": {
+                    "id": "gpt-5-nano",
+                    "name": "lingke-gpt-5-nano"
+                },
+                "gpt-5.3-codex": {
+                    "id": "gpt-5.3-codex",
+                    "name": "lingke-gpt-5.3-codex"
+                },
+            },
+            "options": {
+                "baseURL": "https://lingkeapi.com/v1"
+            }
+        },
+        "openai": {
+            "models": {
+                "gemini-3-pro-image-preview": {
+                    "id": "gemini-3-pro-image-preview",
+                    "name": "lingke-gemini-3-pro-image-preview"
+                },
+            },
+            "options": {
+                "baseURL": "https://lingkeapi.com/v1"
+                // "
+            }
+        }
+    }
+}
